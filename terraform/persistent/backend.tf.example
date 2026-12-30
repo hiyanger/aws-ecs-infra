@@ -1,0 +1,9 @@
+# tfstate用バケット自体をこの層で作るため、初回はローカルのstateでapplyする。
+# その後このファイルを backend.tf にコピーし、stateをS3へ移す（手順はREADME）。
+terraform {
+  backend "s3" {
+    key          = "persistent/terraform.tfstate"
+    encrypt      = true
+    use_lockfile = true
+  }
+}
